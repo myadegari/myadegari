@@ -3,7 +3,7 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,6 +79,14 @@ function assertIndexableRobots(html, label) {
   assert.doesNotMatch(robots, /\bnoindex\b/, `${label}: robots meta must not block indexing`);
 }
 
+// Read the project slugs from the content source so a new project is covered
+// automatically and a removed one cannot leave a stale test behind.
+const contentSource = readFileSync(path.join(root, "lib", "content.ts"), "utf8");
+const projectSlugs = [
+  ...new Set([...contentSource.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1])),
+];
+assert.ok(projectSlugs.length > 0, "No project slugs found in lib/content.ts");
+
 const pages = [
   {
     path: "/",
@@ -95,11 +103,11 @@ const pages = [
     canonical: `${SITE_URL}/certificates`,
     jsonLd: ["WebSite", "Person", "BreadcrumbList", "CollectionPage"],
   },
-  {
-    path: "/projects/nakhl-e-danesh",
-    canonical: `${SITE_URL}/projects/nakhl-e-danesh`,
+  ...projectSlugs.map((slug) => ({
+    path: `/projects/${slug}`,
+    canonical: `${SITE_URL}/projects/${slug}`,
     jsonLd: ["WebSite", "Person", "BreadcrumbList", "SoftwareSourceCode"],
-  },
+  })),
 ];
 
 describe("SEO metadata in rendered pages", () => {
