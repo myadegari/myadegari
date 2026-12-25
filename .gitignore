@@ -42,3 +42,7 @@ next-env.d.ts
 
 # agents (local-only)
 .agents/
+.claude/
+
+# design reference exports (local-only)
+/skills-v2*.png
