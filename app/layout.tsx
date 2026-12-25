@@ -4,9 +4,19 @@ import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { content } from "@/lib/content";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  personNode,
+  serializeJsonLd,
+  websiteNode,
+} from "@/lib/seo";
 import { AppProviders } from "@/components/providers/app-providers";
 import { SiteHeader } from "@/components/layout/site-header";
+
 const publicSans = Public_Sans({
   subsets: ["latin"],
   variable: "--font-public-sans",
@@ -34,56 +44,54 @@ export const viewport: Viewport = {
   ],
 };
 
-const siteUrl = "https://www.mehyad.ir";
-const siteTitle = "Mohammadmehdi Yadegarifard | Portfolio";
-const siteDescription =
-  "Front-end developer with full-stack delivery experience: React, Next.js, TypeScript, design systems, and RTL/i18n interfaces.";
-
 export const metadata: Metadata = {
   // Relative Open Graph image and URL paths in every route resolve against this.
-  metadataBase: new URL(siteUrl),
-  title: siteTitle,
-  description: siteDescription,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Mohammadmehdi Yadegarifard",
-    title: siteTitle,
-    description: siteDescription,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     locale: "en_US",
     alternateLocale: ["fa_IR"],
     images: [
       {
-        url: "/og-v2.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: siteTitle,
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: ["/og-v2.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
-const personJsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: content.en.profile.name,
-  alternateName: content.fa.profile.name,
-  jobTitle: "Front-End Developer",
-  description: content.en.profile.about,
-  url: siteUrl,
-  email: content.en.profile.email,
-  sameAs: [content.en.profile.linkedin, content.en.profile.github],
-  knowsAbout: content.en.profile.skills.flatMap((group) => group.items),
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "University of Tehran" },
-    { "@type": "CollegeOrUniversity", name: "Shahid Bahonar University of Kerman" },
-  ],
+  "@graph": [websiteNode, personNode],
 };
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark")}var l=localStorage.getItem("lang");if(l==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl"}else if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}})();`;
@@ -105,9 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
         />
         <AppProviders>
           <SiteHeader/>

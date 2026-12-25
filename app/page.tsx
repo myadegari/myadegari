@@ -1,18 +1,46 @@
-import { SiteHeader } from "@/components/layout/site-header";
+import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ProfileHero } from "@/components/profile/profile-hero";
 import { AboutSection } from "@/components/profile/about-section";
 import { ExperienceSection, EducationSection } from "@/components/profile/timeline-sections";
-import { SkillsSection } from "@/components/profile/skills-section";
 import { ProjectsSection } from "@/components/profile/projects-section";
 import { CertificatesSection } from "@/components/profile/certificates-section";
 import { ContactSection } from "@/components/profile/contact-section";
 import { RightRail } from "@/components/profile/right-rail";
+import {
+  PERSON_ID,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+  latestContentDate,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/#profilepage`,
+  url: `${SITE_URL}/`,
+  name: `${SITE_NAME} — Portfolio`,
+  description: SITE_DESCRIPTION,
+  isPartOf: { "@id": WEBSITE_ID },
+  mainEntity: { "@id": PERSON_ID },
+  inLanguage: "en",
+  dateModified: latestContentDate(),
+};
 
 export default function Home() {
   return (
     <>
-      {/* <SiteHeader /> */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(profilePageJsonLd) }}
+      />
       <div className="flex-1">
         <div className="mx-auto max-w-5xl px-4 py-6">
           <ProfileHero />

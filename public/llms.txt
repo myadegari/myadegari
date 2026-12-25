@@ -1,0 +1,75 @@
+# Mohammadmehdi Yadegarifard
+
+> Front-end developer with full-stack delivery experience, based in Tehran, Iran. Works with React, Next.js, TypeScript, design systems, and accessible RTL/multilingual interfaces.
+
+Name: Mohammadmehdi Yadegarifard (Persian: محمد مهدی یادگاری‌فرد)
+Role: Front-End Developer | React, Next.js, TypeScript & Design Systems
+Location: Tehran, Iran
+Website: https://www.mehyad.ir
+GitHub: https://github.com/myadegari
+LinkedIn: https://www.linkedin.com/in/mohammadmehdiyadegarifard
+Email: mehyad97@gmail.com
+Telegram: @M3hyad
+
+## About
+
+Mohammadmehdi Yadegarifard is a front-end developer specializing in React, Next.js, and TypeScript. He builds design systems, accessible component APIs, and fast, responsive interfaces with full RTL/i18n support. He manages server state with TanStack Query and tunes rendering for Core Web Vitals. His full-stack experience (FastAPI, PostgreSQL) lets him ship features end to end when a team needs it. He is open to work.
+
+## Education
+
+- M.Sc. Computer Engineering (Computer Systems Architecture), University of Tehran, 2020–2023. GPA 3.88. Thesis: Voice Direction Detection Using Deep Convolutional Neural Network on A Smartphone.
+- B.Sc. Electrical Engineering (Power), Shahid Bahonar University of Kerman, 2015–2019. Bachelor's project: Fault localization in power grids with distributed generation.
+
+## Experience
+
+- Larestan Higher Education Complex — Front End Developer (University Website Redesign, Nov 2024 – Oct 2026) and Full Stack Engineer (Nakhl-e Danesh Library System and Goharyar Certificate System, Nov 2024 – Oct 2026), plus IT Support Assistant (conscription service), Executive Committee Member of the Third National Conference on Digital Transformation & Intelligent Systems (Dec 2025 – Feb 2026), and Visiting Lecturer (Digital Systems Laboratory II, Sep 2025 – Jun 2026).
+- Fardad — AI Assistant for Investment and Business: freelance front-end, then full-stack developer (Apr 2024 – Mar 2025). React client with Tailwind CSS, TanStack Query, and TanStack Table; stayed stable through a Django-to-FastAPI backend migration.
+- University of Tehran, Electrical and Computer Engineering — Research Assistant, Big Data Lab (2020–2023). Designed a deep neural network for sound source localization and direction detection on commodity smartphones.
+- University of Tehran, Electrical and Computer Engineering — Teaching Assistant (Spring 2022). Machine Learning and Electrical Circuits courses.
+
+## Technical skills
+
+- Languages: TypeScript, JavaScript (ES2023), Python, PHP, HTML5, CSS3, Sass
+- Front-end: React 19, Next.js 16 (App Router, SSR/SSG), Tailwind CSS v4, design systems, component libraries, shadcn/ui, responsive design, RTL & i18n, accessibility (WCAG), web performance, PWA & offline-first, Framer Motion, GSAP
+- State & data: TanStack Query, TanStack Table, Zod, REST APIs, Redux, Redux Toolkit, Zustand, Jotai
+- Back-end & data: FastAPI, Node.js, PostgreSQL, MongoDB, Mongoose, Drizzle ORM, NextAuth, RabbitMQ
+- Tooling & DevOps: Docker, Docker Compose, Git, Vite, Turbopack, GitHub Actions, Caddy, Nginx
+- Languages spoken: Persian (native), English (professional)
+
+## Research interests
+
+- Deep learning for sound source localization and direction-of-arrival estimation on commodity smartphones
+- Lightweight neural networks for resource-constrained devices
+- Web performance, accessibility, and RTL/multilingual interface systems
+
+## Selected projects
+
+- [Nakhl-e Danesh — University Library Management System](https://www.mehyad.ir/projects/nakhl-e-danesh): Production Next.js 16 / React 19 library system with 23 pages, state-machine-driven workflows, PostgreSQL, Drizzle ORM, and NextAuth v5. Live demo: https://library.mehyad.ir
+- [Goharyar Internal Course Management and Certificate Issuance System](https://www.mehyad.ir/projects/certificate-management-system): Next.js + shadcn/ui platform with a FastAPI and RabbitMQ worker for automated Persian PDF certificates. Live demo: https://govahyar.mehyad.ir
+- [University Website Redesign — lar.ac.ir](https://www.mehyad.ir/projects/university-website-redesign): React + Tailwind CSS v4 design system for the official Larestan Higher Education Complex website, with full RTL Persian and bilingual layouts. Live site: https://lar.ac.ir
+- [Fardad — AI Assistant for Investment and Business](https://www.mehyad.ir/projects/ijaz-ai-assistant): React front end with TanStack Query and TanStack Table, kept stable through a Django-to-FastAPI migration. Live demo: https://fardad.mehyad.ir
+- [Triaxon Net — Smartphone Sound Source Localization](https://www.mehyad.ir/projects/triaxon-net): Graduate research on direction-of-arrival estimation using ordinary smartphone microphones.
+- [Review Assist — Spaced-Repetition Study Scheduler](https://www.mehyad.ir/projects/review-assist): Offline-first React study planner with a Jalali calendar and local persistence.
+- [Track It (Peygir) — Offline Habit Tracker PWA](https://www.mehyad.ir/projects/habit-tracker): Installable offline-first habit tracker built as a PWA.
+- [Don't Forget My Birthday — Birthday Reminder](https://www.mehyad.ir/projects/birthday-reminder): React + TypeScript app that orders birthdays by the next date and shares lists as files.
+- [Mr. Bolat — Healthy Food Delivery Landing Page](https://www.mehyad.ir/projects/mrbolat): Persian RTL landing page built with HTML5, Sass, and jQuery.
+- [Adventure — Tour Booking Landing Page](https://www.mehyad.ir/projects/adventure): Persian RTL tour-agency landing page with CSS-driven 3D cards and popups.
+
+Full project details: https://www.mehyad.ir/projects
+
+## Certificates
+
+Certifications from Google, Meta, Anthropic, DeepLearning.AI, IBM Skills Network, DataCamp, OpenCV University, EPFL, Quera, and Dubai Future Foundation, covering software engineering, machine learning, deep learning, LLM/GenAI, and reinforcement learning.
+
+Full list: https://www.mehyad.ir/certificates
+
+## Website pages
+
+- [Home — Professional profile](https://www.mehyad.ir/): About, experience, education, projects, certificates, and contact.
+- [Projects](https://www.mehyad.ir/projects): All projects with search and tag filters.
+- [Certificates](https://www.mehyad.ir/certificates): All certificates with search and issuer filters.
+- [Résumé (PDF)](https://www.mehyad.ir/resume.pdf)
+
+## Detailed version
+
+See https://www.mehyad.ir/llms-full.txt for the extended profile.
