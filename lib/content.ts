@@ -206,17 +206,6 @@ const en: PortfolioContent = {
       ],
     },
     {
-      role: "Online Learning Platform Support",
-      company: "University of Tehran, Electrical and Computer Engineering",
-      companyKey: "ut",
-      period: "Remote · 3 mos",
-      location: "Remote",
-      bullets: [
-        "Acted as the support point for the University of Tehran's online learning platform — a Moodle-based system the university extended and shared with other universities, including those in Karaj — as teaching moved online during COVID-19.",
-        "Resolved lecturer and student issues remotely over three months, keeping courses running across partner institutions.",
-      ],
-    },
-    {
       role: "Teaching Assistant",
       company: "University of Tehran, Electrical and Computer Engineering",
       companyKey: "ut",
@@ -809,17 +798,6 @@ const fa: PortfolioContent = {
         "طراحی یک شبکه عصبی عمیق نوین برای مکان‌یابی منبع صوت و تشخیص جهت صدا روی گوشی‌های هوشمند معمولی، با مدلی به‌اندازه کافی سبک برای دستگاه‌های دارای محدودیت منابع.",
         "اجرای کامل پژوهش از صورت‌بندی مسئله و ساخت بستر ارزیابی تا اعتبارسنجی نتایج روی ضبط‌های واقعی.",
         "کار ترکیبی در طول دوره: دورکاری کامل در دوران کرونا و حضوری پس از آن.",
-      ],
-    },
-    {
-      role: "پشتیبان سامانه آموزش آنلاین",
-      company: "دانشگاه تهران، مهندسی برق و کامپیوتر",
-      companyKey: "ut",
-      period: "از راه دور · ۳ ماه",
-      location: "از راه دور",
-      bullets: [
-        "پشتیبان سامانه آموزش آنلاین دانشگاه تهران — سامانه‌ای مبتنی بر Moodle که دانشگاه توسعه داده و در اختیار سایر دانشگاه‌ها از جمله دانشگاه‌های کرج قرار داده بود — در دوران گذار آموزش به بستر آنلاین در کرونا.",
-        "رفع مشکلات استادان و دانشجویان به‌صورت از راه دور به مدت سه ماه و حفظ جریان برگزاری دوره‌ها در دانشگاه‌های همکار.",
       ],
     },
     {
