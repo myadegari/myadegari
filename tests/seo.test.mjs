@@ -148,4 +148,35 @@ describe("SEO metadata in rendered pages", () => {
       }
     });
   }
+
+  it("/robots.txt returns 200 and points to the sitemap", async () => {
+    const res = await fetch(`${baseUrl}/robots.txt`, { redirect: "manual" });
+    assert.equal(res.status, 200, "/robots.txt: expected status 200");
+    const body = await res.text();
+    assert.ok(body.includes(`Sitemap: ${SITE_URL}/sitemap.xml`), "/robots.txt: missing sitemap line");
+    assert.match(body, /^Allow: \/$/m, "/robots.txt: missing Allow: / rule");
+  });
+
+  it("/sitemap.xml returns 200 and lists the site URL and every project URL", async () => {
+    const res = await fetch(`${baseUrl}/sitemap.xml`, { redirect: "manual" });
+    assert.equal(res.status, 200, "/sitemap.xml: expected status 200");
+    const body = await res.text();
+    const locs = new Set([...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim()));
+    assert.ok(locs.has(SITE_URL), "/sitemap.xml: missing home URL");
+    assert.ok(locs.has(`${SITE_URL}/projects`), "/sitemap.xml: missing /projects");
+    assert.ok(locs.has(`${SITE_URL}/certificates`), "/sitemap.xml: missing /certificates");
+    for (const slug of projectSlugs) {
+      assert.ok(locs.has(`${SITE_URL}/projects/${slug}`), `/sitemap.xml: missing project URL for ${slug}`);
+    }
+  });
+
+  it("/llms.txt returns 200 and lists the site and every project URL", async () => {
+    const res = await fetch(`${baseUrl}/llms.txt`, { redirect: "manual" });
+    assert.equal(res.status, 200, "/llms.txt: expected status 200");
+    const body = await res.text();
+    assert.ok(body.includes(SITE_URL), "/llms.txt: missing site URL");
+    for (const slug of projectSlugs) {
+      assert.ok(body.includes(`${SITE_URL}/projects/${slug}`), `/llms.txt: missing project URL for ${slug}`);
+    }
+  });
 });
