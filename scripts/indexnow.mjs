@@ -34,7 +34,7 @@ async function sitemapUrls() {
 
 const args = process.argv.slice(2);
 const urlList = args.length ? args : await sitemapUrls();
-const foreign = urlList.filter((url) => !url.startsWith(`https://${HOST}/`));
+const foreign = urlList.filter((url) => url !== SITE && !url.startsWith(`${SITE}/`));
 if (foreign.length) {
   console.error(`Only ${SITE} URLs can be submitted. Remove:\n${foreign.join("\n")}`);
   process.exit(1);
